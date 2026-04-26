@@ -31,9 +31,10 @@ function onFormSubmit(event) {
   }
 
   clearGallery(refs.galleryList);
-  showLoader(refs.loader);
-
-  getImagesByQuery(userQuery)
+    showLoader(refs.loader);
+    
+    // request images based on search keyword
+    getImagesByQuery(userQuery)
     .then(data => {
       if (data.hits.length === 0) {
         iziToast.error({
@@ -45,8 +46,8 @@ function onFormSubmit(event) {
         return;
       }
 
+    // render gallery using request result data
       refs.galleryList.innerHTML = createGallery(data.hits);
-
       lightBoxGalery.refresh();
     })
     .catch(err => {
